@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "name": "fetch",
+  "description": "Fetch web pages",
+  "transport": "stdio",
+  "package": "mcp-server-fetch",
+  "command": "mcp-server-fetch",
+  "args": [],
+  "source": {
+    "flake": "github:natsukium/mcp-servers-nix/1e66869d83cb811d2ec801caf99bb2c8f48df7e3"
+  }
+}

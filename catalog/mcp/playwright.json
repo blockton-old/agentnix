@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "name": "playwright",
+  "description": "Browser automation",
+  "transport": "stdio",
+  "package": "playwright-mcp",
+  "command": "playwright-mcp",
+  "args": [],
+  "source": {
+    "flake": "github:natsukium/mcp-servers-nix/1e66869d83cb811d2ec801caf99bb2c8f48df7e3"
+  }
+}

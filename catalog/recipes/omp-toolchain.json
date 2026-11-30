@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "name": "omp-toolchain",
+  "description": "Pinned Rust distribution manifests for omp's declared nightly toolchain",
+  "license": "MIT",
+  "source": {
+    "type": "git",
+    "url": "https://github.com/oxalica/rust-overlay",
+    "rev": "2218bb2a9ebb59adb5280d7be8e67ac792d26a01",
+    "narHash": "sha256-B/eSq/sL/JDRiuIJ9gm/SbcbWR+e637Rq1VoD1mBy84="
+  }
+}

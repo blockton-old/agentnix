@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "name": "superpowers",
+  "description": "Pinned upstream superpowers",
+  "license": "MIT",
+  "source": {
+    "type": "git",
+    "url": "https://github.com/obra/superpowers",
+    "rev": "22f0b463e7a5e579904dd6211a520321035526f7",
+    "narHash": "sha256-rP5YsyGuPd9YSW/Fj3aukrq1bLuV+nwwQMK4JaZQgkI="
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "name": "github",
+  "description": "GitHub repositories and collaboration",
+  "transport": "stdio",
+  "package": "github-mcp-server",
+  "command": "github-mcp-server",
+  "args": [
+    "stdio"
+  ],
+  "source": {
+    "flake": "github:NixOS/nixpkgs/89db5ee865dba0736efc680a51a726e7fb4152d7"
+  }
+}

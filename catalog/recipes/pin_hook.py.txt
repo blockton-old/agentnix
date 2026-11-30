@@ -1,0 +1,55 @@
+# agentnix exact-release hook
+# Applied only to a disposable, consumer-owned recipe snapshot.
+import json as _stack_json
+import pathlib as _stack_pathlib
+import sys as _stack_sys
+_stack_file = _stack_pathlib.Path(__file__).resolve().parents[2] / ".agentnix-target.json"
+if _stack_file.exists():
+    _stack_target = _stack_json.loads(_stack_file.read_text())
+    from . import version as _stack_version
+    _stack_original_github = _stack_version.fetch_github_latest_release
+    _stack_original_npm = _stack_version.fetch_npm_version
+    def _stack_github(owner, repo, *args, **kwargs):
+        if f"{owner}/{repo}" == _stack_target["repository"]:
+            return _stack_target["tag"].removeprefix("v")
+        return _stack_original_github(owner, repo, *args, **kwargs)
+    def _stack_npm(package, *args, **kwargs):
+        if package == _stack_npm_packages.get(_stack_target["package"]):
+            return _stack_target["version"]
+        return _stack_original_npm(package, *args, **kwargs)
+    for _stack_module in list(_stack_sys.modules.values()):
+        if getattr(_stack_module, "__name__", "").startswith("updater"):
+            if hasattr(_stack_module, "fetch_github_latest_release"):
+                _stack_module.fetch_github_latest_release = _stack_github
+            if hasattr(_stack_module, "fetch_npm_version"):
+                _stack_module.fetch_npm_version = _stack_npm
+            if hasattr(_stack_module, "should_update"):
+                _stack_module.should_update = lambda current, latest, **kwargs: current != latest
+
+    from . import http as _stack_http
+    _stack_original_text = _stack_http.fetch_text
+    def _stack_text(url, *args, **kwargs):
+        if _stack_target["repository"] == "anthropics/claude-code" and url.endswith(("/latest", "/stable")):
+            return _stack_target["version"]
+        return _stack_original_text(url, *args, **kwargs)
+    _stack_http.fetch_text = _stack_text
+
+    # Recent upstream flows resolve package URLs directly, rather than calling
+    # version helpers. Override only the primary npm/GitHub identity.
+    from .fetch import PurlFetcher as _StackFetcher, Resolved as _StackResolved
+    _stack_original_resolve = _StackFetcher.resolve
+    _stack_npm_packages = {
+        "pi": "@earendil-works/pi-coding-agent",
+        "dsh": "@deepseek-ai/dsh",
+        "gemini-cli": "@google/gemini-cli",
+        "qwen-code": "@qwen-code/qwen-code",
+    }
+    def _stack_resolve(self, purl, policy=None):
+        identity = (purl.namespace + "/" if purl.namespace else "") + purl.name
+        primary = (purl.type == "github" and identity == _stack_target["repository"]) or (
+            purl.type == "npm" and identity == _stack_npm_packages.get(_stack_target["package"])
+        )
+        if primary:
+            return _StackResolved(version=_stack_target["version"], ref=_stack_target["tag"])
+        return _stack_original_resolve(self, purl, policy)
+    _StackFetcher.resolve = _stack_resolve

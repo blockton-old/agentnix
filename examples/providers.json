@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "mode": "managed",
+  "providers": {
+    "compatible": {
+      "baseUrl": "https://provider.example/v1",
+      "protocol": "chat-completions",
+      "credential": {
+        "env": "PROVIDER_API_KEY"
+      }
+    }
+  },
+  "agents": {
+    "opencode": {
+      "enable": true,
+      "provider": "compatible",
+      "model": "your-model-id"
+    }
+  }
+}

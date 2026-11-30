@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "agents": {
+    "pi": {
+      "enable": true
+    }
+  },
+  "skills": {
+    "planning": {
+      "agents": [
+        "pi"
+      ],
+      "source": {
+        "type": "catalog",
+        "name": "planning"
+      }
+    }
+  },
+  "prompts": {
+    "review": {
+      "agents": [
+        "pi"
+      ],
+      "source": {
+        "type": "catalog",
+        "name": "review"
+      }
+    }
+  }
+}

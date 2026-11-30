@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "name": "context7",
+  "description": "Library documentation",
+  "transport": "stdio",
+  "package": "context7-mcp",
+  "command": "context7-mcp",
+  "args": [],
+  "source": {
+    "flake": "github:natsukium/mcp-servers-nix/1e66869d83cb811d2ec801caf99bb2c8f48df7e3"
+  }
+}
