@@ -1,0 +1,21 @@
+name: Bug report
+description: Report a package, configuration, or integration failure.
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction and environment
+      description: Include architecture, Nix version, agentnix version, host version, and a redacted minimal configuration. Never include credentials or session backups.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Include redacted doctor output and the failing command.

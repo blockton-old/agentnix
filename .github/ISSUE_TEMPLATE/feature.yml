@@ -1,0 +1,14 @@
+name: Feature request
+description: Propose an application, integration, or behavior.
+body:
+  - type: textarea
+    id: usecase
+    attributes:
+      label: Use case and expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Official sources and compatibility requirements
+      description: Include official CLI documentation and supported platforms if relevant.

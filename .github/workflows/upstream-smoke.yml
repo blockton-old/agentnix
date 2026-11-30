@@ -1,0 +1,36 @@
+name: Direct upstream update smoke test
+on:
+  workflow_dispatch:
+    inputs:
+      agent:
+        description: Enabled application identifier
+        default: claude-code
+        required: true
+        type: choice
+        options: [codex, claude-code, pi, omp, zcode, mimo, deepseek-harness, opencode, gemini, qwen, kimi]
+      version:
+        description: Exact version, latest, or a 40-character ZCode commit
+        default: latest
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+            extra-substituters = https://cache.numtide.com
+            extra-trusted-public-keys = niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=
+      - name: Install and pin without changing repository inputs
+        env:
+          AGENT_ID: ${{ inputs.agent }}
+          AGENT_VERSION: ${{ inputs.version }}
+        run: |
+          nix build .#agentnix --no-link --print-out-paths > cli-path
+          nix develop --command python ci/check_upstream.py "$(cat cli-path)/bin/agentnix" "$AGENT_ID" "$AGENT_VERSION"
